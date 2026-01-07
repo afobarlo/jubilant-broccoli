@@ -1,0 +1,52 @@
+{
+    "rpgm": [
+        {
+            "author": "[ g f y ]",
+            "comment": "",
+            "key": "armors.map(&:atype_id).uniq",
+            "value": "armors.compact.map(&:atype_id).uniq"
+        },
+        {
+            "author": "[ g f y ]",
+            "comment": "",
+            "key": "$game_party.all_members.any? { |actor| actor.armors.any? { |armor| armor_id == armor.id } }",
+            "value": "$game_party.all_members.any? { |actor| actor.armors.any? { |armor| armor.nil? ? next : armor_id == armor.id } }"
+        },
+        {
+            "author": "[ g f y ]",
+            "comment": "",
+            "key": "@@mb.call(0, String.utf82ansi( message ), String.utf82ansi( title ),type)",
+            "value": "msgbox(message)"
+        },
+        {
+            "author": "[ g f y ]",
+            "comment": "",
+            "key": "@popup_confirm_window.set_name(@select_place_window.current_ext[:name])\r\n    @popup_confirm_window.select(0)",
+            "value": "@popup_confirm_window.set_name(@select_place_window.current_ext[:name])\n    items = @popup_confirm_window.instance_variable_get(:@list)\n    @popup_confirm_window.select(0) if items.is_a?(Array) && !items.empty?"
+        },
+        {
+            "author": "[ g f y ]",
+            "comment": "",
+            "key": "@select_actor_window.show.activate.select(0)",
+            "value": "@select_actor_window.show.activate.select(0) if @select_actor_window.show.activate.is_a?(Array) && @select_actor_window.show.activate.empty?"
+        },
+        {
+            "author": "[ g f y ]",
+            "comment": "",
+            "key": "show_popup_confirm_window\r\n      @popup_confirm_window.select(0)",
+            "value": "show_popup_confirm_window\n      @popup_confirm_window.select(0) if @popup_confirm_window.is_a?(Array) && @popup_confirm_window.empty?"
+        },
+        {
+            "author": "[ g f y ]",
+            "comment": "",
+            "key": "@before_actors_window.show.activate.select(0)",
+            "value": "@before_actors_window.show.activate.select(0) if @before_actors_window.show.activate.is_a?(Array) && @before_actors_window.show.activate.empty?"
+        },
+        {
+            "author": "[ g f y ]",
+            "comment": "",
+            "key": "@after_actors_window.show.activate.select(0)",
+            "value": "@after_actors_window.show.activate.select(0) if @after_actors_window.show.activate.is_a?(Array) && @after_actors_window.show.activate.empty?"
+        }
+    ]
+}
